@@ -2,7 +2,7 @@
 /**
  * Advanced External Products for WooCommerce - Section Settings
  *
- * @version 2.5.0
+ * @version 2.7.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,10 @@ if ( ! class_exists( 'Alg_WC_AEP_Settings_Section' ) ) :
 	/**
 	 * Alg_WC_AEP_Settings_Section class.
 	 *
-	 * @version 2.5.0
+	 * A part of the settings screen. Its fields come through the 2.6.1 filter
+	 * `woocommerce_get_settings_alg_wc_advanced_external_products_{id}`.
+	 *
+	 * @version 2.7.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_AEP_Settings_Section {
@@ -45,34 +48,15 @@ if ( ! class_exists( 'Alg_WC_AEP_Settings_Section' ) ) :
 		/**
 		 * Constructor.
 		 *
-		 * @version 2.0.0
+		 * @version 2.7.0
 		 * @since   1.0.0
 		 */
 		public function __construct() {
-			add_filter(
-				'woocommerce_get_sections_alg_wc_advanced_external_products',
-				array( $this, 'settings_section' )
-			);
 			add_filter(
 				'woocommerce_get_settings_alg_wc_advanced_external_products_' . $this->id,
 				array( $this, 'get_settings' ),
 				PHP_INT_MAX
 			);
-		}
-
-		/**
-		 * Settings section.
-		 *
-		 * @version 1.0.0
-		 * @since   1.0.0
-		 *
-		 * @param array $sections Array of existing sections.
-		 *
-		 * @return array Modified array of sections.
-		 */
-		public function settings_section( $sections ) {
-			$sections[ $this->id ] = $this->desc;
-			return $sections;
 		}
 	}
 

@@ -2,7 +2,7 @@
 /**
  * Advanced External Products for WooCommerce - Multiple URLs Class
  *
- * @version 2.6.0
+ * @version 2.7.0
  * @since   2.3.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_AEP_Multiple_URLs' ) ) :
 	/**
 	 * Alg_WC_AEP_Multiple_URLs class.
 	 *
-	 * @version 2.6.0
+	 * @version 2.7.0
 	 * @since   2.3.0
 	 */
 	class Alg_WC_AEP_Multiple_URLs {
@@ -43,9 +43,42 @@ if ( ! class_exists( 'Alg_WC_AEP_Multiple_URLs' ) ) :
 		public $txt;
 
 		/**
+		 * Where to buy editor (admin only).
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @var Alg_WC_AEP_Shops_Editor|null
+		 */
+		public $editor = null;
+
+		/**
+		 * Where to buy block on product pages (heading, layouts, paid link note).
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @var Alg_WC_AEP_Where_To_Buy|null
+		 */
+		public $where_to_buy = null;
+
+		/**
+		 * Shops in lists built with blocks, the "More shops" link and the Add to Cart with Options block.
+		 *
+		 * @version 2.7.0
+		 * @since   2.7.0
+		 *
+		 * @var Alg_WC_AEP_Lists|null
+		 */
+		public $lists = null;
+
+		/**
 		 * Constructor.
 		 *
-		 * @version 2.6.0
+		 * The "Extra product URLs" textarea is replaced by the Where to buy editor (product data tab) since 2.7.0; a
+		 * request that still posts the textarea field (an import, a custom form) is saved the old way.
+		 *
+		 * @version 2.7.0
 		 * @since   2.3.0
 		 *
 		 * @todo (feature) Multiple URLs by IP (country), user role, etc; e.g.: `https://example.com|Buy at example.com|administrator`?
@@ -59,13 +92,22 @@ if ( ! class_exists( 'Alg_WC_AEP_Multiple_URLs' ) ) :
 			add_action( 'woocommerce_after_add_to_cart_form', array( $this, 'single' ) );
 			add_action( 'woocommerce_after_shop_loop_item', array( $this, 'loop' ) );
 
-			// URL and Text.
+			// Where to buy block on product pages.
+			$this->where_to_buy = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-aep-where-to-buy.php';
+
+			// Lists built with blocks (related products, upsells, cross-sells, product collections), "More shops" links.
+			$this->lists = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-aep-lists.php';
+
+			// URL and Text (the list button's label for screen readers names the same shop).
 			add_action( 'woocommerce_product_add_to_cart_url', array( $this, 'set_url' ) );
 			add_action( 'woocommerce_product_add_to_cart_text', array( $this, 'set_txt' ) );
 			add_action( 'woocommerce_product_single_add_to_cart_text', array( $this, 'set_txt' ) );
+			add_filter( 'woocommerce_product_add_to_cart_description', array( $this, 'set_txt' ) );
 
 			// Admin.
-			add_action( 'woocommerce_product_options_external', array( $this, 'add_admin_field' ) );
+			if ( is_admin() ) {
+				$this->editor = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-aep-shops-editor.php';
+			}
 			add_action( 'save_post_product', array( $this, 'save_admin_field' ), PHP_INT_MAX );
 
 			// Module loaded action.
@@ -73,15 +115,18 @@ if ( ! class_exists( 'Alg_WC_AEP_Multiple_URLs' ) ) :
 		}
 
 		/**
-		 * Save admin field.
+		 * Save admin field: the "Extra product URLs" text, for requests that post it and not the Where to buy editor.
 		 *
-		 * @version 2.6.0
+		 * @version 2.7.0
 		 * @since   2.3.0
 		 *
 		 * @param int $post_id The ID of the post being saved.
 		 */
 		public function save_admin_field( $post_id ) {
-			if ( ! isset( $_REQUEST['_alg_wc_aep_product_urls'] ) ) {
+			if (
+				! isset( $_REQUEST['_alg_wc_aep_product_urls'] ) || // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				isset( $_POST['alg_wc_aep_shops_editor'] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			) {
 				return;
 			}
 
@@ -95,7 +140,8 @@ if ( ! class_exists( 'Alg_WC_AEP_Multiple_URLs' ) ) :
 				! wp_verify_nonce(
 					sanitize_text_field( wp_unslash( $_POST['_alg_wc_aep_product_urls_nonce'] ) ),
 					'alg_wc_aep_product_urls'
-				)
+				) ||
+				! current_user_can( 'edit_product', $post_id )
 			) {
 				return;
 			}
@@ -109,7 +155,9 @@ if ( ! class_exists( 'Alg_WC_AEP_Multiple_URLs' ) ) :
 		}
 
 		/**
-		 * Add admin field.
+		 * Add admin field: the "Extra product URLs" textarea.
+		 *
+		 * Not shown since 2.7.0 (the Where to buy editor replaced it); kept for code that calls it.
 		 *
 		 * @version 2.5.0
 		 * @since   2.3.0
@@ -216,49 +264,47 @@ if ( ! class_exists( 'Alg_WC_AEP_Multiple_URLs' ) ) :
 		}
 
 		/**
-		 * Get URLs.
+		 * Get URLs: the product's extra shops, read through the shops data (`alg_wc_aep_get_shops()`).
 		 *
-		 * @version 2.6.0
+		 * Each item: `url`, `txt` and `label` (`false` when empty), then the row keys `shop`, `button_text`, `price`,
+		 * `currency` and `checked`. Old link texts are read as before: one line per shop, `url`, `url|button text` or
+		 * `url|button text|label`, split on any line break, empty lines and lines without an `http` or `https` link
+		 * skipped.
+		 *
+		 * @version 2.7.0
 		 * @since   2.3.0
 		 *
-		 * @param WC_Product|false $product Product object or false.
+		 * @param WC_Product|false $product Product object or false for the current product.
 		 *
 		 * @return array
 		 */
 		public function get_urls( $product = false ) {
-			$product = alg_wc_aep_get_current_product();
+			$product = ( is_a( $product, 'WC_Product' ) ? $product : alg_wc_aep_get_current_product( $product ) );
 			if ( ! $product ) {
 				return array();
 			}
-			$data = $product->get_meta( '_alg_wc_aep_product_urls' );
-			if ( '' === $data ) {
-				return array();
-			}
 
-			$data = array_map( 'trim', explode( PHP_EOL, $data ) );
-			$res  = array();
-			foreach ( $data as $url ) {
-				$url   = array_map( 'trim', explode( '|', $url ) );
-				$res[] = array(
-					'url'   => $url[0],
-					'txt'   => ( $url[1] ?? false ),
-					'label' => ( $url[2] ?? false ),
-				);
-			}
-			return $res;
+			return array_map( array( 'Alg_WC_AEP_Shops', 'get_url_data' ), alg_wc_aep_get_shops( $product ) );
 		}
 
 		/**
 		 * Set data.
 		 *
-		 * @version 2.3.0
+		 * A link without its own button text gets a neutral text naming its shop ("Buy at {shop}", else its domain),
+		 * never the main button text. A shop with a price shows it after the text.
+		 *
+		 * @version 2.7.0
 		 * @since   2.3.0
 		 *
-		 * @param array $data Data.
+		 * @param array $data Data (an item of `get_urls()`).
 		 */
 		public function set_data( $data ) {
 			$this->url = $data['url'];
-			$this->txt = $data['txt'];
+			$this->txt = Alg_WC_AEP_Shops::get_button_text(
+				Alg_WC_AEP_Shops::get_row_from_url_data( $data ),
+				alg_wc_aep_get_current_product(),
+				'button'
+			);
 		}
 
 		/**
@@ -299,19 +345,35 @@ if ( ! class_exists( 'Alg_WC_AEP_Multiple_URLs' ) ) :
 		/**
 		 * Loop.
 		 *
-		 * @version 2.4.0
+		 * Every list that runs WooCommerce's classic list hooks: shop and category pages, related products, upsells,
+		 * cross-sells and `[products]` shortcodes in classic themes, and shop and category pages in block themes (there,
+		 * with "Related products, upsells and product blocks" on, the product's button block shows the shops instead).
+		 * A shop with a price and a "checked on" date gets a small line with the date under its button. While lists show
+		 * the first shop only, the other shops are one "More shops" link.
+		 *
+		 * @version 2.7.0
 		 * @since   2.3.0
 		 */
 		public function loop() {
 			if (
 				apply_filters( 'alg_wc_aep_multiple_urls_loop', true ) &&
-				'yes' === get_option( 'alg_wc_external_products_multiple_urls_loop_enabled', 'no' ) &&
+				alg_wc_aep_is_where_to_buy_on( 'loop' ) &&
 				alg_wc_aep_is_external_product()
 			) {
-				foreach ( $this->get_urls() as $data ) {
+				// Block shop and category pages: the product's button block already shows its shops.
+				if ( is_object( $this->lists ) && $this->lists->take_archive_item( alg_wc_aep_get_current_product() ) ) {
+					return;
+				}
+				$urls = $this->get_urls();
+				if ( ! empty( $urls ) && alg_wc_aep_is_lists_short() && is_object( $this->lists ) ) {
+					echo $this->lists->get_more_html( alg_wc_aep_get_current_product(), count( $urls ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					return;
+				}
+				foreach ( $urls as $data ) {
 					$this->set_data( $data );
 					woocommerce_template_loop_add_to_cart();
 					$this->clear_data();
+					echo Alg_WC_AEP_Shops::get_checked_html( $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 			}
 		}
@@ -319,20 +381,26 @@ if ( ! class_exists( 'Alg_WC_AEP_Multiple_URLs' ) ) :
 		/**
 		 * Single.
 		 *
-		 * @version 2.4.0
+		 * A shop with a price and a "checked on" date gets a small line with the date under its button. Inside the Add
+		 * to Cart with Options block the block's product button gets the shops instead (when that block shows the Where
+		 * to buy block, see `Alg_WC_AEP_Lists::is_block_single()`), so no form is printed inside its form.
+		 *
+		 * @version 2.7.0
 		 * @since   2.3.0
 		 */
 		public function single() {
 			if (
 				apply_filters( 'alg_wc_aep_multiple_urls_single', true ) &&
-				'yes' === get_option( 'alg_wc_external_products_multiple_urls_single_enabled', 'no' ) &&
-				alg_wc_aep_is_external_product()
+				alg_wc_aep_is_where_to_buy_on( 'single' ) &&
+				alg_wc_aep_is_external_product() &&
+				! ( is_object( $this->where_to_buy ) && $this->where_to_buy->is_in_block_form( alg_wc_aep_get_current_product() ) )
 			) {
 				remove_action( 'woocommerce_after_add_to_cart_form', array( $this, 'single' ) );
 				foreach ( $this->get_urls() as $data ) {
 					$this->set_data( $data );
 					woocommerce_external_add_to_cart();
 					$this->clear_data();
+					echo Alg_WC_AEP_Shops::get_checked_html( $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 				add_action( 'woocommerce_after_add_to_cart_form', array( $this, 'single' ) );
 			}

@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "alg-wc-aep/where-to-buy",
+	"version": "2.7.0",
+	"title": "Where to buy",
+	"category": "woocommerce",
+	"icon": "store",
+	"description": "The shops of an affiliate product, with their buttons or prices. For review articles and product pages.",
+	"keywords": [ "shops", "affiliate", "external", "buy" ],
+	"textdomain": "external-products-currency-for-woocommerce",
+	"attributes": {
+		"productId": {
+			"type": "number",
+			"default": 0
+		},
+		"layout": {
+			"type": "string",
+			"default": ""
+		},
+		"heading": {
+			"type": "string"
+		}
+	},
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "alg-wc-aep-where-to-buy-block",
+	"style": "alg-wc-aep-where-to-buy"
+}

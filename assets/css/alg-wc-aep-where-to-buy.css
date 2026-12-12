@@ -1,0 +1,218 @@
+/**
+ * Where to buy block on product pages: the heading, the "List with prices" layout and the paid link note; the same
+ * block in posts and pages (shortcode and block), with its "Buttons" layout; the extra shops in product blocks.
+ *
+ * Theme neutral: sizes, colours and buttons come from the theme; only spacing and the list's lines are set here.
+ * Loaded only on product pages that show a list, a heading or a note, on pages with the shortcode or the block, and
+ * on pages with product blocks that show extra shops.
+ *
+ * @version 2.7.0
+ * @since   2.7.0
+ */
+
+.alg-wc-aep-where-to-buy {
+	box-sizing: border-box;
+	clear: both;
+	max-width: 100%;
+	min-width: 0;
+	margin: 0 0 1.5em;
+}
+
+.alg-wc-aep-where-to-buy *,
+.alg-wc-aep-where-to-buy *::before,
+.alg-wc-aep-where-to-buy *::after {
+	box-sizing: inherit;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-heading {
+	margin: 0 0 0.6em;
+	font-size: 1.15em;
+	line-height: 1.3;
+	color: inherit;
+	overflow-wrap: anywhere;
+}
+
+/* Buttons and dropdown: the theme's own forms, kept inside the column. */
+.alg-wc-aep-where-to-buy form.cart {
+	max-width: 100%;
+}
+
+/* List with prices: shop name, price, button on one line; the button goes under them on small screens. */
+.alg-wc-aep-where-to-buy-list {
+	container-type: inline-size;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-item {
+	display: grid;
+	grid-template-columns: minmax(7em, 1fr) auto auto;
+	gap: 0.3em 1em;
+	align-items: center;
+	margin: 0;
+	padding: 0.75em 0;
+	border-top: 1px solid rgba(127, 127, 127, 0.3);
+	list-style: none;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-item:last-child {
+	border-bottom: 1px solid rgba(127, 127, 127, 0.3);
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-item::before,
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-item::marker {
+	content: none;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-shop {
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-shop-name {
+	display: block;
+	font-weight: 600;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-checked {
+	display: block;
+	font-size: 0.8em;
+	opacity: 0.8;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-price {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+/* A sale price may wrap between the old and the new price, never inside an amount. */
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-price .amount {
+	white-space: nowrap;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-price del {
+	opacity: 0.7;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-price.is-empty {
+	font-size: 0.85em;
+	opacity: 0.8;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-button {
+	display: inline-block;
+	max-width: 100%;
+	margin: 0;
+	text-align: center;
+	white-space: normal;
+	overflow-wrap: break-word;
+}
+
+/* Buttons in posts: one link button per shop, side by side, wrapping on small screens. */
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-buttons-item {
+	min-width: 0;
+	max-width: 100%;
+	margin: 0;
+	list-style: none;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-buttons-item::before,
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-buttons-item::marker {
+	content: none;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-buttons-item .alg-wc-aep-wtb-checked {
+	margin-top: 0.25em;
+}
+
+.alg-wc-aep-where-to-buy .alg-wc-aep-paid-note {
+	margin: 0.75em 0 0;
+	font-size: 0.85em;
+	opacity: 0.85;
+	overflow-wrap: anywhere;
+}
+
+/* Product blocks: every shop button of a product card (lists) and of the Add to Cart with Options block (product
+   pages), one under the other inside the card, evenly spaced. Each button keeps its own block alignment, and its own
+   block spacing when the theme sets one (a style on the block wins over the spacing here). */
+.alg-wc-aep-list-shops,
+.alg-wc-aep-wtb-block-buttons {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.alg-wc-aep-list-shops > .wp-block-button,
+.alg-wc-aep-wtb-block-buttons > .wp-block-button {
+	min-width: 0;
+	max-width: 100%;
+	margin: 0 0 0.75em;
+}
+
+.alg-wc-aep-list-shops > .wp-block-button > .wp-block-button__link,
+.alg-wc-aep-wtb-block-buttons > .wp-block-button > .wp-block-button__link {
+	max-width: 100%;
+	white-space: normal;
+	overflow-wrap: break-word;
+}
+
+.alg-wc-aep-list-shops .alg-wc-aep-wtb-checked,
+.alg-wc-aep-wtb-block-buttons .alg-wc-aep-wtb-checked {
+	margin: -0.5em 0 0.75em;
+	font-size: 0.8em;
+	opacity: 0.8;
+}
+
+/* Note for editors when the shortcode or the block has no product to show (visitors see nothing). */
+.alg-wc-aep-wtb-editor-note {
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 0 0 1.5em;
+	padding: 0.75em 1em;
+	border: 1px dashed rgba(127, 127, 127, 0.6);
+	font-size: 0.9em;
+	overflow-wrap: anywhere;
+}
+
+/* Phones and narrow columns: the button goes under the shop name and price, full width. */
+@media (max-width: 480px) {
+	.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-item {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-button {
+		grid-column: 1 / -1;
+		width: 100%;
+	}
+
+	.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-buttons-item {
+		flex: 1 1 100%;
+	}
+}
+
+@container (max-width: 340px) {
+	.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-item {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.alg-wc-aep-where-to-buy .alg-wc-aep-wtb-button {
+		grid-column: 1 / -1;
+		width: 100%;
+	}
+}

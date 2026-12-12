@@ -1,4 +1,4 @@
-=== Multiple External Products URLs & Currencies for WooCommerce ===
+=== Affiliate & External Products for WooCommerce: Where to Buy, Prices & New Tab ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, external product, external products, ecommerce
 Requires at least: 4.7

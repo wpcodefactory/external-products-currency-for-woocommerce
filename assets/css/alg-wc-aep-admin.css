@@ -176,6 +176,10 @@ body.alg-wc-aep-app-screen #wpbody-content { padding-bottom: 32px; }
 .alg-wc-aep-ui .setting.is-module { display: block; }
 .alg-wc-aep-ui .alg-wc-aep-per-product-dormant { display: block; color: var(--warn); margin-top: 2px; }
 .alg-wc-aep-ui .alg-wc-aep-pro-note { margin-top: 10px; }
+.alg-wc-aep-ui .setting.is-pro-preview .row-title, .alg-wc-aep-ui .setting.is-pro-preview .ctl { opacity: .55; }
+.alg-wc-aep-ui .setting.is-pro-preview .toggle, .alg-wc-aep-ui .setting.is-pro-preview .toggle input[type="checkbox"] { cursor: not-allowed; }
+.alg-wc-aep-ui .alg-wc-aep-pro-preview-note { display: block; margin-top: 2px; }
+.alg-wc-aep-ui .alg-wc-aep-pro-preview-note a { font-weight: 700; }
 @media (max-width: 640px) {
 	.alg-wc-aep-ui .setting { grid-template-columns: minmax(0, 1fr); }
 	.alg-wc-aep-ui .setting .ctl { justify-content: flex-start; }

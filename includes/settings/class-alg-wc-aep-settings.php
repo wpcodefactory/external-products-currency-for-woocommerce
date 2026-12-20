@@ -726,7 +726,9 @@ if ( ! class_exists( 'Alg_WC_AEP_Settings' ) ) :
 					$label = null;
 				}
 				$rows .= $this->get_row_html( $field, ( isset( $children[ $field['id'] ] ) ? $children[ $field['id'] ] : array() ) );
+				$rows .= $this->get_pro_previews_html( $section, $field['id'] );
 			}
+			$rows .= $this->get_pro_previews_html( $section );
 			$title = ( $head && isset( $head['title'] ) ? $head['title'] : '' );
 			$desc  = ( $head && ! empty( $head['desc'] ) ? $head['desc'] : '' );
 			?>
@@ -745,6 +747,114 @@ if ( ! class_exists( 'Alg_WC_AEP_Settings' ) ) :
 				<?php echo $rows; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in get_row_html(). ?>
 			</section>
 			<?php
+		}
+
+		/**
+		 * Get the Pro settings of a card, shown in free as disabled previews.
+		 *
+		 * Each preview names where it goes: `after` a field ID, or the end of the card when empty. The previews are
+		 * text only: they have no option key, so free never reads or saves them.
+		 *
+		 * @version 2.7.1
+		 * @since   2.7.1
+		 *
+		 * @param string $section Section ID.
+		 *
+		 * @return array
+		 */
+		public function get_pro_previews( $section ) {
+			$previews = array(
+				'multiple-urls' => array(
+					array(
+						'after' => 'alg_wc_external_products_multiple_urls_single_template',
+						'title' => __( 'Dropdown layout', 'external-products-currency-for-woocommerce' ),
+						'desc'  => __( 'Shoppers pick a shop from a dropdown list, then go to it. Saves space when a product has many shops.', 'external-products-currency-for-woocommerce' ),
+					),
+					array(
+						'after' => 'alg_wc_external_products_paid_note_enabled',
+						'label' => __( 'Products you sell yourself', 'external-products-currency-for-woocommerce' ),
+						'title' => __( 'Shops on products you sell yourself', 'external-products-currency-for-woocommerce' ),
+						'desc'  => __( 'Your simple and variable products get the Where to buy tab too, so shoppers can also buy elsewhere. You can show these shops only when the product is out of stock.', 'external-products-currency-for-woocommerce' ),
+					),
+					array(
+						'after' => 'alg_wc_external_products_paid_note_enabled',
+						'label' => __( 'Shops by country', 'external-products-currency-for-woocommerce' ),
+						'title' => __( 'Show the visitor\'s country shop first', 'external-products-currency-for-woocommerce' ),
+						'desc'  => __( 'For products sold in several countries, for example at Amazon US, UK and DE. Shoppers see the shop for their country first, and you can hide shops meant for other countries.', 'external-products-currency-for-woocommerce' ),
+					),
+				),
+				'links'         => array(
+					array(
+						'after' => '',
+						'label' => __( 'Click counts', 'external-products-currency-for-woocommerce' ),
+						'title' => __( 'Count clicks on partner shops', 'external-products-currency-for-woocommerce' ),
+						'desc'  => __( 'See which shop your shoppers pick, per product and shop. Counted on your own site, with no personal data and no cookies.', 'external-products-currency-for-woocommerce' ),
+					),
+					array(
+						'after' => '',
+						'label' => __( 'Link check', 'external-products-currency-for-woocommerce' ),
+						'title' => __( 'Check shop links every week', 'external-products-currency-for-woocommerce' ),
+						'desc'  => __( 'Every shop link on your products is checked once a week, and links that stopped working are listed for you.', 'external-products-currency-for-woocommerce' ),
+					),
+				),
+			);
+			return ( isset( $previews[ $section ] ) ? $previews[ $section ] : array() );
+		}
+
+		/**
+		 * Get the disabled previews of Pro settings that go after a field, or the ones not shown yet at the end of the
+		 * card. Free only: prints nothing when Pro runs (Pro shows the real fields). The switches have no name, so
+		 * nothing is sent or saved.
+		 *
+		 * @version 2.7.1
+		 * @since   2.7.1
+		 *
+		 * @param string $section Section ID.
+		 * @param string $after   Field ID just shown, or '' for the end of the card.
+		 *
+		 * @return string HTML.
+		 */
+		public function get_pro_previews_html( $section, $after = '' ) {
+			static $done = array();
+			if ( alg_wc_aep_is_pro() ) {
+				return '';
+			}
+			$html = '';
+			foreach ( $this->get_pro_previews( $section ) as $i => $preview ) {
+				$key = $section . '-' . $i;
+				if ( isset( $done[ $key ] ) || ( '' !== $after && $after !== $preview['after'] ) ) {
+					continue;
+				}
+				$done[ $key ] = true;
+				$id           = 'alg-wc-aep-pro-preview-' . sanitize_html_class( $key );
+				if ( ! empty( $preview['label'] ) ) {
+					$html .= '<div class="section-label">' . esc_html( $preview['label'] ) . '</div>';
+				}
+				$html .= '<div class="setting is-pro-preview" id="row-' . esc_attr( $id ) . '"><div>' .
+					'<p class="row-title" id="' . esc_attr( $id ) . '-title">' . esc_html( $preview['title'] ) . '</p>' .
+					'<p class="row-meta">' . esc_html( $preview['desc'] ) . ' <span class="alg-wc-aep-pro-preview-note">' . $this->get_pro_note_html() . '</span></p>' .
+					'</div><div class="ctl"><label class="toggle"><input type="checkbox" id="' . esc_attr( $id ) . '" disabled="disabled" aria-labelledby="' . esc_attr( $id ) . '-title" />' .
+					'<span class="switch" aria-hidden="true"></span><span class="state" aria-hidden="true">' . esc_html__( 'Off', 'external-products-currency-for-woocommerce' ) . '</span></label></div></div>';
+			}
+			return $html;
+		}
+
+		/**
+		 * Get the "You will need Pro" note of a disabled preview, linked to the Pro page.
+		 *
+		 * @version 2.7.1
+		 * @since   2.7.1
+		 *
+		 * @return string HTML.
+		 */
+		public function get_pro_note_html() {
+			return sprintf(
+				/* translators: %s: Pro plugin name, linked. */
+				esc_html__( 'You will need %s.', 'external-products-currency-for-woocommerce' ),
+				'<a href="https://wpfactory.com/item/advanced-external-products-for-woocommerce/" target="_blank" rel="noopener">' .
+					esc_html__( 'Affiliate & External Products for WooCommerce Pro', 'external-products-currency-for-woocommerce' ) .
+					'<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'external-products-currency-for-woocommerce' ) . '</span></a>'
+			);
 		}
 
 		/**

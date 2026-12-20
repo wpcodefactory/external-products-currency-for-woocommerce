@@ -3,7 +3,7 @@
  * Plugin Name: Affiliate & External Products for WooCommerce: Where to Buy, Prices & New Tab
  * Plugin URI: https://wpfactory.com/item/advanced-external-products-for-woocommerce/
  * Description: List every shop that sells your affiliate products, with its price, so shoppers pick where to buy while your store stays open.
- * Version: 2.7.0
+ * Version: 2.7.1
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Requires at least: 5.6
@@ -49,7 +49,7 @@ if ( 'external-products-currency-for-woocommerce.php' === basename( __FILE__ ) )
 /**
  * Plugin version.
  */
-defined( 'ALG_WC_AEP_VERSION' ) || define( 'ALG_WC_AEP_VERSION', '2.7.0' );
+defined( 'ALG_WC_AEP_VERSION' ) || define( 'ALG_WC_AEP_VERSION', '2.7.1' );
 
 /**
  * Plugin file.

@@ -4,7 +4,7 @@ Tags: affiliate, external product, where to buy, affiliate links, new tab
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.7.0
+Stable tag: 2.7.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -129,6 +129,10 @@ The Dropdown layout, click counts, the weekly link check, shops on your own prod
 7. The Shops column in the Products list.
 
 == Changelog ==
+
+= 2.7.1 - 20/12/2026 =
+* Tweak - Admin - Free: settings that need Pro (dropdown layout, shops on products you sell yourself, shops by country, click counts, weekly link check) show as disabled fields with a "You will need Pro" note.
+* WC tested up to: 11.3.
 
 = 2.7.0 - 13/12/2026 =
 * New - New name: Affiliate & External Products for WooCommerce: Where to Buy, Prices & New Tab. The plugin folder, slug and settings stay the same, so updates, links and saved shops keep working.

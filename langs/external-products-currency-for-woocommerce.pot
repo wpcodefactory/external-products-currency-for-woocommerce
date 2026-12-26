@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Affiliate & External Products for WooCommerce: Where to Buy, Prices & New Tab 2.7.1\n"
+"Project-Id-Version: Affiliate & External Products for WooCommerce: Where to Buy, Prices & New Tab 2.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/external-products-currency-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T11:50:45+00:00\n"
+"POT-Creation-Date: 2026-12-26T14:42:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: external-products-currency-for-woocommerce\n"
@@ -329,7 +329,7 @@ msgstr ""
 #: includes/class-alg-wc-aep-saved-shops.php:1043
 #: includes/class-alg-wc-aep-saved-shops.php:1130
 #: includes/class-alg-wc-aep-saved-shops.php:1174
-#: includes/settings/class-alg-wc-aep-settings.php:1109
+#: includes/settings/class-alg-wc-aep-settings.php:1123
 msgid "Cancel"
 msgstr ""
 
@@ -349,7 +349,7 @@ msgstr ""
 #: includes/ai/class-alg-wc-aep-ai-bulk.php:1470
 #: includes/ai/class-alg-wc-aep-ai-bulk.php:1481
 #: includes/class-alg-wc-aep-saved-shops.php:831
-#: includes/settings/class-alg-wc-aep-settings.php:1135
+#: includes/settings/class-alg-wc-aep-settings.php:1149
 #, php-format
 msgid "%s shop"
 msgid_plural "%s shops"
@@ -916,11 +916,11 @@ msgid "As an Amazon Associate I earn from qualifying purchases."
 msgstr ""
 
 #: includes/alg-wc-aep-functions.php:701
-#: includes/class-alg-wc-aep-admin-ui.php:266
+#: includes/class-alg-wc-aep-admin-ui.php:243
 #: includes/pro/class-alg-wc-aep-pro-links-check-screen.php:218
 #: includes/pro/class-alg-wc-aep-pro-links-check-screen.php:324
-#: includes/settings/class-alg-wc-aep-settings.php:856
-#: includes/settings/class-alg-wc-aep-settings.php:1187
+#: includes/settings/class-alg-wc-aep-settings.php:870
+#: includes/settings/class-alg-wc-aep-settings.php:1201
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -942,7 +942,7 @@ msgstr ""
 #: includes/class-alg-wc-aep-saved-shops.php:624
 #: includes/class-alg-wc-aep-saved-shops.php:625
 #: includes/class-alg-wc-aep-saved-shops.php:687
-#: includes/settings/class-alg-wc-aep-settings.php:1129
+#: includes/settings/class-alg-wc-aep-settings.php:1143
 msgid "Saved shops"
 msgstr ""
 
@@ -954,8 +954,18 @@ msgstr ""
 msgid "running"
 msgstr ""
 
-#: includes/class-alg-wc-aep-admin-ui.php:266
-msgid "Help"
+#. translators: %s: Plugin version.
+#: includes/class-alg-wc-aep-admin-ui.php:259
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/class-alg-wc-aep-admin-ui.php:275
+msgid "Documentation"
+msgstr ""
+
+#: includes/class-alg-wc-aep-admin-ui.php:276
+msgid "Support"
 msgstr ""
 
 #: includes/class-alg-wc-aep-csv.php:95
@@ -1501,7 +1511,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-alg-wc-aep-saved-shops.php:1373
-#: includes/settings/class-alg-wc-aep-settings.php:1143
+#: includes/settings/class-alg-wc-aep-settings.php:1157
 msgid "Manage saved shops"
 msgstr ""
 
@@ -3070,88 +3080,96 @@ msgid "Every shop link on your products is checked once a week, and links that s
 msgstr ""
 
 #: includes/settings/class-alg-wc-aep-settings.php:837
-#: includes/settings/class-alg-wc-aep-settings.php:985
-#: includes/settings/class-alg-wc-aep-settings.php:986
+#: includes/settings/class-alg-wc-aep-settings.php:999
+#: includes/settings/class-alg-wc-aep-settings.php:1000
 msgid "Off"
 msgstr ""
 
-#. translators: %s: Pro plugin name, linked.
+#: includes/settings/class-alg-wc-aep-settings.php:852
+msgid "Available in Pro (opens in a new tab)"
+msgstr ""
+
 #: includes/settings/class-alg-wc-aep-settings.php:853
+msgid "Pro"
+msgstr ""
+
+#. translators: %s: Pro plugin name, linked.
+#: includes/settings/class-alg-wc-aep-settings.php:867
 #, php-format
 msgid "You will need %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:855
+#: includes/settings/class-alg-wc-aep-settings.php:869
 msgid "Affiliate & External Products for WooCommerce Pro"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:985
-#: includes/settings/class-alg-wc-aep-settings.php:986
+#: includes/settings/class-alg-wc-aep-settings.php:999
+#: includes/settings/class-alg-wc-aep-settings.php:1000
 msgid "On"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1088
+#: includes/settings/class-alg-wc-aep-settings.php:1102
 msgid "Shoppers see:"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1101
+#: includes/settings/class-alg-wc-aep-settings.php:1115
 msgid "Unsaved changes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1102
+#: includes/settings/class-alg-wc-aep-settings.php:1116
 msgid "Save changes"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1105
-#: includes/settings/class-alg-wc-aep-settings.php:1110
+#: includes/settings/class-alg-wc-aep-settings.php:1119
+#: includes/settings/class-alg-wc-aep-settings.php:1124
 msgid "Restore defaults"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1107
+#: includes/settings/class-alg-wc-aep-settings.php:1121
 msgid "Restore the default settings?"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1107
+#: includes/settings/class-alg-wc-aep-settings.php:1121
 msgid "The switches and texts on this screen go back to their defaults. Shops on your products are not touched."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1142
+#: includes/settings/class-alg-wc-aep-settings.php:1156
 msgid "Shops you link to often, with your tracking tag. When a partner changes your tag, change it once there."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1168
+#: includes/settings/class-alg-wc-aep-settings.php:1182
 msgid "A Dropdown layout: shoppers pick a shop from a list, then go"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1169
+#: includes/settings/class-alg-wc-aep-settings.php:1183
 msgid "Click counts per shop, counted on your site with no personal data"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1170
+#: includes/settings/class-alg-wc-aep-settings.php:1184
 msgid "Shops on products you sell yourself (\"Also available at\")"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1171
+#: includes/settings/class-alg-wc-aep-settings.php:1185
 msgid "Different shops for each variation"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1172
+#: includes/settings/class-alg-wc-aep-settings.php:1186
 msgid "The visitor's country decides which shop comes first"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1173
+#: includes/settings/class-alg-wc-aep-settings.php:1187
 msgid "A weekly check for shop links that stopped working"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1178
+#: includes/settings/class-alg-wc-aep-settings.php:1192
 msgid "What Pro adds"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1185
+#: includes/settings/class-alg-wc-aep-settings.php:1199
 msgid "Everything on this screen stays free."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings.php:1187
+#: includes/settings/class-alg-wc-aep-settings.php:1201
 msgid "See Pro on wpfactory.com"
 msgstr ""
 

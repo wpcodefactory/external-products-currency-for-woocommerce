@@ -831,12 +831,26 @@ if ( ! class_exists( 'Alg_WC_AEP_Settings' ) ) :
 					$html .= '<div class="section-label">' . esc_html( $preview['label'] ) . '</div>';
 				}
 				$html .= '<div class="setting is-pro-preview" id="row-' . esc_attr( $id ) . '"><div>' .
-					'<p class="row-title" id="' . esc_attr( $id ) . '-title">' . esc_html( $preview['title'] ) . '</p>' .
-					'<p class="row-meta">' . esc_html( $preview['desc'] ) . ' <span class="alg-wc-aep-pro-preview-note">' . $this->get_pro_note_html() . '</span></p>' .
+					'<p class="row-title"><span id="' . esc_attr( $id ) . '-title">' . esc_html( $preview['title'] ) . '</span> ' . $this->get_pro_badge_html() . '</p>' .
+					'<p class="row-meta">' . esc_html( $preview['desc'] ) . '</p>' .
 					'</div><div class="ctl"><label class="toggle"><input type="checkbox" id="' . esc_attr( $id ) . '" disabled="disabled" aria-labelledby="' . esc_attr( $id ) . '-title" />' .
 					'<span class="switch" aria-hidden="true"></span><span class="state" aria-hidden="true">' . esc_html__( 'Off', 'external-products-currency-for-woocommerce' ) . '</span></label></div></div>';
 			}
 			return $html;
+		}
+
+		/**
+		 * Get the "Pro" badge of a disabled preview, linked to the Pro page.
+		 *
+		 * @version 2.7.1
+		 * @since   2.7.1
+		 *
+		 * @return string HTML.
+		 */
+		public function get_pro_badge_html() {
+			return '<a class="alg-wc-aep-pro-badge" href="https://wpfactory.com/item/advanced-external-products-for-woocommerce/" target="_blank" rel="noopener" aria-label="' .
+				esc_attr__( 'Available in Pro (opens in a new tab)', 'external-products-currency-for-woocommerce' ) . '">' .
+				esc_html__( 'Pro', 'external-products-currency-for-woocommerce' ) . '</a>';
 		}
 
 		/**
@@ -1174,7 +1188,7 @@ if ( ! class_exists( 'Alg_WC_AEP_Settings' ) ) :
 				)
 			);
 			?>
-			<section class="card" aria-labelledby="alg-wc-aep-pro-title">
+			<section class="card alg-wc-aep-pro-box" aria-labelledby="alg-wc-aep-pro-title">
 				<div class="card-head"><h2 class="card-title" id="alg-wc-aep-pro-title"><?php esc_html_e( 'What Pro adds', 'external-products-currency-for-woocommerce' ); ?></h2></div>
 				<div class="card-body small">
 					<ul class="points">
@@ -1184,7 +1198,7 @@ if ( ! class_exists( 'Alg_WC_AEP_Settings' ) ) :
 					</ul>
 					<p class="muted alg-wc-aep-pro-note"><?php esc_html_e( 'Everything on this screen stays free.', 'external-products-currency-for-woocommerce' ); ?></p>
 				</div>
-				<div class="card-foot"><span></span><a class="btn btn-text btn-sm" href="https://wpfactory.com/item/advanced-external-products-for-woocommerce/" target="_blank" rel="noopener"><?php esc_html_e( 'See Pro on wpfactory.com', 'external-products-currency-for-woocommerce' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'external-products-currency-for-woocommerce' ); ?></span></a></div>
+				<div class="card-foot"><span></span><a class="btn btn-primary btn-sm" href="https://wpfactory.com/item/advanced-external-products-for-woocommerce/" target="_blank" rel="noopener"><?php esc_html_e( 'See Pro on wpfactory.com', 'external-products-currency-for-woocommerce' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'external-products-currency-for-woocommerce' ); ?></span></a></div>
 			</section>
 			<?php
 		}

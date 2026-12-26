@@ -2,8 +2,8 @@
 /**
  * Affiliate & External Products for WooCommerce - Admin UI
  *
- * The house look of the plugin's admin parts: one scoped stylesheet (`assets/css/alg-wc-aep-admin.css`), the top bar
- * and page head of the plugin's own screens (Settings, Saved shops, Find shops with AI) and their paper background.
+ * The Minimal Design look of the plugin's admin parts: one scoped stylesheet (`assets/css/alg-wc-aep-admin.css`),
+ * the header bar and page head of the plugin's own screens (Settings, Saved shops, Find shops with AI).
  *
  * @version 2.7.0
  * @since   2.7.0
@@ -136,7 +136,7 @@ if ( ! class_exists( 'Alg_WC_AEP_Admin_UI' ) ) :
 		}
 
 		/**
-		 * Body class of the plugin's own screens (paper background).
+		 * Body class of the plugin's own screens.
 		 *
 		 * @version 2.7.0
 		 * @since   2.7.0
@@ -220,8 +220,8 @@ if ( ! class_exists( 'Alg_WC_AEP_Admin_UI' ) ) :
 		}
 
 		/**
-		 * Open one of the plugin's own screens: the top bar (plugin logo and menu left; AI pill, Help and the WPFactory
-		 * logo right, one row on wide screens), then the page head.
+		 * Open one of the plugin's own screens: the white header bar (the plugin's logo, name and version left;
+		 * Documentation and Support right; the screens as tabs in its second row), then the page head.
 		 *
 		 * @version 2.7.0
 		 * @since   2.7.0
@@ -239,33 +239,48 @@ if ( ! class_exists( 'Alg_WC_AEP_Admin_UI' ) ) :
 					'actions' => '',
 				)
 			);
-			list( $logo ) = self::asset( '/assets/img/wpfactory-logo.svg' );
-			$name         = ( defined( 'ALG_WC_AEP_ADMIN_NAME' ) ? ALG_WC_AEP_ADMIN_NAME : 'Affiliate & External Products' );
+			$name = ( defined( 'ALG_WC_AEP_ADMIN_NAME' ) ? ALG_WC_AEP_ADMIN_NAME : 'Affiliate & External Products' );
+			$new  = ' <span class="screen-reader-text">' . esc_html__( '(opens in a new tab)', 'external-products-currency-for-woocommerce' ) . '</span>';
 			?>
 			<div class="wrap alg-wc-aep-ui alg-wc-aep-app" data-screen="<?php echo esc_attr( $current ); ?>">
-				<header class="topbar">
-					<div class="left">
-						<div class="brand"><?php echo self::brand_mark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in brand_mark(). ?><span><?php echo esc_html( $name ); ?></span></div>
-						<nav class="nav" aria-label="<?php echo esc_attr( $name ); ?>">
-							<?php foreach ( self::nav( $current ) as $id => $item ) : ?>
-								<a href="<?php echo esc_url( $item['url'] ); ?>"<?php echo ( $id === $current ? ' class="on" aria-current="page"' : '' ); ?>><?php echo esc_html( $item['label'] ); ?><?php echo ( ! empty( $item['count'] ) ? ' <span class="count">' . esc_html( $item['count'] ) . '</span>' : '' ); ?></a>
-							<?php endforeach; ?>
-						</nav>
+				<header class="alg-wc-aep-header">
+					<div class="alg-wc-aep-header__main">
+						<div class="alg-wc-aep-header__brand">
+							<?php echo self::brand_mark( 40 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in brand_mark(). ?>
+							<div>
+								<?php if ( 'settings' === $current ) : ?>
+									<span class="alg-wc-aep-header__name"><?php echo esc_html( $name ); ?></span>
+								<?php else : ?>
+									<a class="alg-wc-aep-header__name" href="<?php echo esc_url( self::settings_url() ); ?>"><?php echo esc_html( $name ); ?></a>
+								<?php endif; ?>
+								<span class="alg-wc-aep-header__version">
+									<?php
+									/* translators: %s: Plugin version. */
+									echo esc_html( sprintf( __( 'Version %s', 'external-products-currency-for-woocommerce' ), ALG_WC_AEP_VERSION ) );
+									?>
+								</span>
+							</div>
+						</div>
+						<div class="alg-wc-aep-header__links top-right">
+							<?php
+							/**
+							 * Fires in the header bar of the plugin's own screens (the AI credits pill).
+							 *
+							 * @since 2.7.0
+							 *
+							 * @param string $screen Screen: settings, saved-shops or ai-run.
+							 */
+							do_action( 'alg_wc_aep_admin_header_actions', $current );
+							?>
+							<a href="https://wpfactory.com/docs/external-products-currency/" target="_blank" rel="noopener"><?php esc_html_e( 'Documentation', 'external-products-currency-for-woocommerce' ); ?><?php echo $new; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></a>
+							<a href="https://wpfactory.com/contact-us/" target="_blank" rel="noopener"><?php esc_html_e( 'Support', 'external-products-currency-for-woocommerce' ); ?><?php echo $new; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?></a>
+						</div>
 					</div>
-					<div class="top-right">
-						<?php
-						/**
-						 * Fires in the top bar of the plugin's own screens (the AI credits pill).
-						 *
-						 * @since 2.7.0
-						 *
-						 * @param string $screen Screen: settings, saved-shops or ai-run.
-						 */
-						do_action( 'alg_wc_aep_admin_header_actions', $current );
-						?>
-						<a class="btn btn-text btn-sm" href="https://wpfactory.com/item/advanced-external-products-for-woocommerce/" target="_blank" rel="noopener"><?php esc_html_e( 'Help', 'external-products-currency-for-woocommerce' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'external-products-currency-for-woocommerce' ); ?></span></a>
-						<img class="wpf-logo" src="<?php echo esc_url( $logo ); ?>" width="92" height="26" alt="WPFactory">
-					</div>
+					<nav class="nav alg-wc-aep-header__tabs" aria-label="<?php echo esc_attr( $name ); ?>">
+						<?php foreach ( self::nav( $current ) as $id => $item ) : ?>
+							<a href="<?php echo esc_url( $item['url'] ); ?>"<?php echo ( $id === $current ? ' class="on current" aria-current="page"' : '' ); ?>><?php echo esc_html( $item['label'] ); ?><?php echo ( ! empty( $item['count'] ) ? ' <span class="count">' . esc_html( $item['count'] ) . '</span>' : '' ); ?></a>
+						<?php endforeach; ?>
+					</nav>
 				</header>
 				<div class="page">
 					<hr class="wp-header-end">

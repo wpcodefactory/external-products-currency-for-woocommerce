@@ -39,7 +39,7 @@ if ( ! class_exists( 'Alg_WC_AEP_Settings_Links' ) ) :
 		 *
 		 * The switch of the whole part (`alg_wc_aep_module`) shows only while it is off.
 		 *
-		 * @version 2.7.0
+		 * @version 2.8.1
 		 * @since   2.3.0
 		 */
 		public function get_settings() {
@@ -61,7 +61,11 @@ if ( ! class_exists( 'Alg_WC_AEP_Settings_Links' ) ) :
 				),
 				array(
 					'title'             => __( 'Links are turned off.', 'external-products-currency-for-woocommerce' ),
-					'desc'              => __( 'Partner links open in the same tab and are not marked as paid. Turn them on to use the settings below.', 'external-products-currency-for-woocommerce' ),
+					'desc'              => (
+						alg_wc_aep_is_paid_links_on() ?
+						__( 'Partner links open in the same tab. They are still marked as paid. Turn Links on to use the settings below.', 'external-products-currency-for-woocommerce' ) :
+						__( 'Partner links open in the same tab and are not marked as paid. Turn them on to use the settings below.', 'external-products-currency-for-woocommerce' )
+					),
 					'id'                => 'alg_wc_external_products_links_enabled',
 					'default'           => 'yes',
 					'type'              => 'checkbox',

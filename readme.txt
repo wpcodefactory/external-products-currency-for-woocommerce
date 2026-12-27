@@ -20,7 +20,7 @@ Everything below is in the free plugin, on as many products and shops as you nee
 
 * **One row per shop.** Shop name, the link to the product at that shop, and the button text. Leave the text empty and the button says "Buy at" and the shop name. No codes or special format to learn.
 * **Price and currency per shop (optional).** Show PeakGear UK at 129 GBP and Basecamp Store at 139 USD on the same product, with an optional "prices checked on" date.
-* **Saved shops.** Set up a shop once with its tracking tag, then paste a link to it on any product and its name and tag are added. When the partner changes your tag, change it in one place and every product follows.
+* **Saved shops.** Set up a shop once with its tracking tag, then paste a link to it on any product and its name and tag are added. When the partner changes your tag, change it once under Saved shops, then review and update every product that still has the old tag in one step.
 * **Checked when you save.** Empty rows are skipped and a link that would not work is marked with a plain reason, so shoppers never get a button that goes nowhere.
 * **Ready on new products.** The editor shows as soon as you choose External/Affiliate product.
 * **See and move shops in bulk.** A Shops column in the Products list, and shop columns in the WooCommerce product CSV importer and exporter.
@@ -36,7 +36,7 @@ Everything below is in the free plugin, on as many products and shops as you nee
 
 = Paid links, marked =
 
-* **Mark links as paid.** Adds rel="sponsored" to partner links, the way Google asks sites to mark paid links, and noopener on links that open a new tab.
+* **Mark links as paid.** Adds rel="sponsored" to partner links, the way Google asks sites to mark paid links, and noopener.
 * **Paid link note (optional).** A short line next to the shops, in your own words, with the Amazon Associates statement as a ready choice. You choose the wording that fits your country and your partner programs.
 
 = Currency, said plainly =
@@ -92,7 +92,7 @@ WooCommerce's External/Affiliate products, as many as you have, with as many sho
 Many countries and partner programs ask for a clear note that a link is paid, for example the US FTC and the Amazon Associates program. The plugin can show a short paid link note next to the shops and offers the Amazon Associates statement as a ready choice. The wording is yours to choose: the plugin does not give legal advice and cannot tell you whether a text is enough for your country or program.
 
 = What does rel="sponsored" do? =
-It tells search engines that a link is paid. Google asks sites in affiliate programs to mark their affiliate links this way. New stores start with "Mark links as paid" on. Stores that update from an older version see a notice to turn it on with one click, and can change it any time in the settings. Links that open a new tab also get noopener.
+It tells search engines that a link is paid. Google asks sites in affiliate programs to mark their affiliate links this way. New stores start with "Mark links as paid" on. Stores that update from an older version see a notice to turn it on with one click, and can change it any time in the settings. It also adds noopener to those links.
 
 = Can I show Amazon prices? =
 The Amazon Associates program allows Amazon prices only when they come from Amazon's own API or from content Amazon serves. This plugin does not fetch prices from Amazon, so leave the price empty on Amazon rows. The editor reminds you when a link goes to Amazon, and Find shops with AI never suggests an Amazon price. Please check Amazon's current rules for your country.

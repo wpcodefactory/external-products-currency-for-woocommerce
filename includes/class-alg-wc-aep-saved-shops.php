@@ -565,7 +565,7 @@ if ( ! class_exists( 'Alg_WC_AEP_Saved_Shops' ) ) :
 		 * Update the tag on one product's links to a saved shop: where the tag is `$from`, it becomes the shop's tag. The
 		 * main shop (Product URL) and the other shops (saved through the shops sanitizer, the legacy meta kept in sync).
 		 *
-		 * @version 2.7.0
+		 * @version 2.8.1
 		 * @since   2.7.0
 		 *
 		 * @param WC_Product $product The product.
@@ -576,12 +576,14 @@ if ( ! class_exists( 'Alg_WC_AEP_Saved_Shops' ) ) :
 		 */
 		public static function update_product_links( $product, $shop, $from ) {
 			$changed = false;
+			$links   = array();
 			$main    = ( is_callable( array( $product, 'get_product_url' ) ) ? (string) $product->get_product_url( 'edit' ) : '' );
 			if ( '' !== $main && self::normalize_domain( $main ) === $shop['domain'] ) {
 				$new = self::replace_param( $main, $shop['tag_name'], $from, $shop['tag_value'] );
 				if ( $new !== $main ) {
 					$product->set_product_url( $new );
-					$changed = true;
+					$links[ $main ] = $new;
+					$changed        = true;
 				}
 			}
 			$rows      = Alg_WC_AEP_Shops::get_rows( $product, 'edit' );
@@ -592,8 +594,9 @@ if ( ! class_exists( 'Alg_WC_AEP_Saved_Shops' ) ) :
 				}
 				$new = self::replace_param( $row['url'], $shop['tag_name'], $from, $shop['tag_value'] );
 				if ( $new !== $row['url'] ) {
-					$rows[ $i ]['url'] = $new;
-					$rows_done         = true;
+					$rows[ $i ]['url']    = $new;
+					$links[ $row['url'] ] = $new;
+					$rows_done            = true;
 				}
 			}
 			if ( $rows_done ) {
@@ -601,6 +604,16 @@ if ( ! class_exists( 'Alg_WC_AEP_Saved_Shops' ) ) :
 				$changed = true;
 			}
 			if ( $changed ) {
+				/**
+				 * Fires when the plugin changes the links of a product's shops, before the product is saved, so data stored
+				 * under a shop's link can follow it.
+				 *
+				 * @since 2.8.1
+				 *
+				 * @param WC_Product $product The product (or variation) with the new links.
+				 * @param array      $links   Old link => new link.
+				 */
+				do_action( 'alg_wc_aep_shop_links_changed', $product, $links );
 				$product->save();
 			}
 			return $changed;

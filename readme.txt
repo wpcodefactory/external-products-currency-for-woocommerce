@@ -4,7 +4,7 @@ Tags: affiliate, external product, where to buy, affiliate links, new tab
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.0
+Stable tag: 2.8.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -129,6 +129,11 @@ The Dropdown layout, click counts, the weekly link check, shops on your own prod
 7. The Shops column in the Products list.
 
 == Changelog ==
+
+= 2.8.1 - 27/12/2026 =
+* Fix - Pro: a shop keeps its countries when the plugin changes its link, with "Update products" on Saved shops or "Use this link" on Link check. Before, the shop counted as meant for every country.
+* Fix - Pro: WPFactory Key Manager - Library updated (to v1.1.3). Fixes a fatal error on the Plugins screen on sites where another WPFactory plugin has an older copy of the library.
+* Tweak - Admin - The note shown while Links are turned off now says when links are still marked as paid.
 
 = 2.8.0 - 26/12/2026 =
 * Improved - Admin - New look for the plugin's screens that matches WordPress: a white header bar with the version, Documentation and Support links, and the screens as tabs. Colors follow your WordPress admin color scheme. Settings, features and menu places stay the same.

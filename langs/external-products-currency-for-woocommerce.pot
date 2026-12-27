@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Affiliate & External Products for WooCommerce: Where to Buy, Prices & New Tab 2.8.0\n"
+"Project-Id-Version: Affiliate & External Products for WooCommerce: Where to Buy, Prices & New Tab 2.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/external-products-currency-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T14:42:31+00:00\n"
+"POT-Creation-Date: 2026-12-27T18:40:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: external-products-currency-for-woocommerce\n"
@@ -48,7 +48,7 @@ msgid "Searching the web for shops. This can take a minute..."
 msgstr ""
 
 #: includes/ai/class-alg-wc-aep-ai-admin.php:167
-#: includes/class-alg-wc-aep-saved-shops.php:786
+#: includes/class-alg-wc-aep-saved-shops.php:799
 #: includes/pro/class-alg-wc-aep-pro-links-check-screen.php:209
 msgid "Something went wrong. Please try again."
 msgstr ""
@@ -326,9 +326,9 @@ msgstr ""
 
 #: includes/ai/class-alg-wc-aep-ai-bulk.php:997
 #: includes/ai/class-alg-wc-aep-ai-bulk.php:1007
-#: includes/class-alg-wc-aep-saved-shops.php:1043
-#: includes/class-alg-wc-aep-saved-shops.php:1130
-#: includes/class-alg-wc-aep-saved-shops.php:1174
+#: includes/class-alg-wc-aep-saved-shops.php:1056
+#: includes/class-alg-wc-aep-saved-shops.php:1143
+#: includes/class-alg-wc-aep-saved-shops.php:1187
 #: includes/settings/class-alg-wc-aep-settings.php:1123
 msgid "Cancel"
 msgstr ""
@@ -348,7 +348,7 @@ msgstr ""
 #: includes/ai/class-alg-wc-aep-ai-bulk.php:1032
 #: includes/ai/class-alg-wc-aep-ai-bulk.php:1470
 #: includes/ai/class-alg-wc-aep-ai-bulk.php:1481
-#: includes/class-alg-wc-aep-saved-shops.php:831
+#: includes/class-alg-wc-aep-saved-shops.php:844
 #: includes/settings/class-alg-wc-aep-settings.php:1149
 #, php-format
 msgid "%s shop"
@@ -746,7 +746,7 @@ msgstr ""
 
 #: includes/ai/class-alg-wc-aep-ai.php:543
 #: includes/pro/class-alg-wc-aep-pro-links-ai.php:326
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:583
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:590
 msgid "AI is not available in this copy of the plugin."
 msgstr ""
 
@@ -859,14 +859,14 @@ msgstr[1] ""
 
 #: includes/alg-wc-aep-functions.php:368
 #: includes/class-alg-wc-aep-shops-editor.php:318
-#: includes/pro/class-alg-wc-aep-pro-country.php:889
+#: includes/pro/class-alg-wc-aep-pro-country.php:933
 msgid "Buy product"
 msgstr ""
 
 #. translators: %s: Shop domain, e.g. shop.example.com.
 #. translators: %s: Shop name or domain, e.g. Summit Outfitters.
 #: includes/alg-wc-aep-functions.php:373
-#: includes/class-alg-wc-aep-saved-shops.php:1032
+#: includes/class-alg-wc-aep-saved-shops.php:1045
 #: includes/class-alg-wc-aep-shops-editor.php:317
 #: includes/class-alg-wc-aep-shops-editor.php:780
 #: includes/class-alg-wc-aep-shops.php:667
@@ -886,7 +886,7 @@ msgid "List with prices"
 msgstr ""
 
 #: includes/alg-wc-aep-functions.php:529
-#: includes/class-alg-wc-aep-saved-shops.php:686
+#: includes/class-alg-wc-aep-saved-shops.php:699
 #: includes/class-alg-wc-aep-shops-editor.php:158
 #: includes/class-alg-wc-aep-shops-editor.php:414
 #: includes/pro/class-alg-wc-aep-pro-clicks-report.php:284
@@ -899,7 +899,7 @@ msgid "Where to buy"
 msgstr ""
 
 #: includes/alg-wc-aep-functions.php:559
-#: includes/settings/class-alg-wc-aep-settings-links.php:100
+#: includes/settings/class-alg-wc-aep-settings-links.php:104
 msgid "Paid links"
 msgstr ""
 
@@ -939,9 +939,9 @@ msgid "Settings"
 msgstr ""
 
 #: includes/class-alg-wc-aep-admin-ui.php:198
-#: includes/class-alg-wc-aep-saved-shops.php:624
-#: includes/class-alg-wc-aep-saved-shops.php:625
-#: includes/class-alg-wc-aep-saved-shops.php:687
+#: includes/class-alg-wc-aep-saved-shops.php:637
+#: includes/class-alg-wc-aep-saved-shops.php:638
+#: includes/class-alg-wc-aep-saved-shops.php:700
 #: includes/settings/class-alg-wc-aep-settings.php:1143
 msgid "Saved shops"
 msgstr ""
@@ -1029,7 +1029,7 @@ msgstr ""
 #. translators: 1: Button text or shop name, e.g. "Buy at Summit Outfitters". 2: Price at that shop, e.g. "389,00 $".
 #. translators: 1: Shop name. 2: Shop website.
 #: includes/class-alg-wc-aep-currency-per-product.php:87
-#: includes/class-alg-wc-aep-saved-shops.php:1025
+#: includes/class-alg-wc-aep-saved-shops.php:1038
 #: includes/class-alg-wc-aep-shops-editor.php:320
 #: includes/class-alg-wc-aep-shops-editor.php:691
 #: includes/class-alg-wc-aep-shops.php:767
@@ -1186,98 +1186,98 @@ msgstr ""
 msgid "Affiliate with one shop"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:678
-#: includes/class-alg-wc-aep-saved-shops.php:1200
+#: includes/class-alg-wc-aep-saved-shops.php:691
+#: includes/class-alg-wc-aep-saved-shops.php:1213
 msgid "Sorry, you are not allowed to manage saved shops."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:688
+#: includes/class-alg-wc-aep-saved-shops.php:701
 msgid "Shops you link to often, with your tracking tag. When you paste a link to one of them in a product's Where to buy tab, its name and your tag are added. When a partner changes your tag, change it here, then update the products that still use the old one."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:690
+#: includes/class-alg-wc-aep-saved-shops.php:703
 #: includes/class-alg-wc-aep-shops-editor.php:464
 #: includes/pro/class-alg-wc-aep-pro-variations.php:562
 msgid "Add a shop"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:736
+#: includes/class-alg-wc-aep-saved-shops.php:749
 msgid "Shop saved."
 msgstr ""
 
 #. translators: %d: Number of products.
-#: includes/class-alg-wc-aep-saved-shops.php:742
+#: includes/class-alg-wc-aep-saved-shops.php:755
 #, php-format
 msgid "%d product still links to this shop with another tag. You can update it below."
 msgid_plural "%d products still link to this shop with another tag. You can update them below."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:749
+#: includes/class-alg-wc-aep-saved-shops.php:762
 msgid "Shop deleted. Products keep their links."
 msgstr ""
 
 #. translators: %d: Number of products.
-#: includes/class-alg-wc-aep-saved-shops.php:756
+#: includes/class-alg-wc-aep-saved-shops.php:769
 #, php-format
 msgid "Updated %d product. Its links now use your tag."
 msgid_plural "Updated %d products. Their links now use your tag."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:776
+#: includes/class-alg-wc-aep-saved-shops.php:789
 msgid "The shop was not saved: add its name."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:778
+#: includes/class-alg-wc-aep-saved-shops.php:791
 msgid "The shop was not saved: add its website, for example shop.example.com."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:780
+#: includes/class-alg-wc-aep-saved-shops.php:793
 msgid "The shop was not saved: add both the tag name and your tag, or leave both empty."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:782
+#: includes/class-alg-wc-aep-saved-shops.php:795
 msgid "The shop was not saved: another saved shop has the same website."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:784
+#: includes/class-alg-wc-aep-saved-shops.php:797
 msgid "No product links were changed. They may have been updated already."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:814
+#: includes/class-alg-wc-aep-saved-shops.php:827
 msgid "No saved shops yet"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:815
+#: includes/class-alg-wc-aep-saved-shops.php:828
 msgid "Add the shops you link to most, or save one from the websites your products already link to."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:825
+#: includes/class-alg-wc-aep-saved-shops.php:838
 msgid "Your saved shops"
 msgstr ""
 
 #. translators: %s: Button text, e.g. "Buy at PeakGear UK".
-#: includes/class-alg-wc-aep-saved-shops.php:848
+#: includes/class-alg-wc-aep-saved-shops.php:861
 #, php-format
 msgid "Button: %s"
 msgstr ""
 
 #. translators: %d: Number of products.
-#: includes/class-alg-wc-aep-saved-shops.php:852
-#: includes/class-alg-wc-aep-saved-shops.php:939
+#: includes/class-alg-wc-aep-saved-shops.php:865
+#: includes/class-alg-wc-aep-saved-shops.php:952
 #, php-format
 msgid "On %d product"
 msgid_plural "On %d products"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:863
+#: includes/class-alg-wc-aep-saved-shops.php:876
 msgid "No tag"
 msgstr ""
 
 #. translators: 1: Number of products. 2: Old tag, e.g. tag=trailhead-20.
-#: includes/class-alg-wc-aep-saved-shops.php:872
+#: includes/class-alg-wc-aep-saved-shops.php:885
 #, php-format
 msgid "%1$d product uses %2$s."
 msgid_plural "%1$d products use %2$s."
@@ -1285,7 +1285,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of products.
-#: includes/class-alg-wc-aep-saved-shops.php:887
+#: includes/class-alg-wc-aep-saved-shops.php:900
 #, php-format
 msgid "Review and update %d product"
 msgid_plural "Review and update %d products"
@@ -1293,58 +1293,58 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Shop name.
-#: includes/class-alg-wc-aep-saved-shops.php:895
-#: includes/class-alg-wc-aep-saved-shops.php:990
+#: includes/class-alg-wc-aep-saved-shops.php:908
+#: includes/class-alg-wc-aep-saved-shops.php:1003
 #, php-format
 msgid "Edit %s"
 msgstr ""
 
 #. translators: %s: Shop name.
-#: includes/class-alg-wc-aep-saved-shops.php:895
+#: includes/class-alg-wc-aep-saved-shops.php:908
 msgid "Edit"
 msgstr ""
 
 #. translators: %s: Shop name.
-#: includes/class-alg-wc-aep-saved-shops.php:896
+#: includes/class-alg-wc-aep-saved-shops.php:909
 #, php-format
 msgid "Delete %s"
 msgstr ""
 
 #. translators: %s: Shop name.
-#: includes/class-alg-wc-aep-saved-shops.php:896
+#: includes/class-alg-wc-aep-saved-shops.php:909
 msgid "Delete"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:920
+#: includes/class-alg-wc-aep-saved-shops.php:933
 msgid "Found on your products"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:921
+#: includes/class-alg-wc-aep-saved-shops.php:934
 msgid "Websites your products link to that are not saved shops yet. Save one to pick it next time."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:941
+#: includes/class-alg-wc-aep-saved-shops.php:954
 msgid "the same tag on every link"
 msgstr ""
 
 #. translators: %s: Website, e.g. shop.example.com.
-#: includes/class-alg-wc-aep-saved-shops.php:960
+#: includes/class-alg-wc-aep-saved-shops.php:973
 #, php-format
 msgid "Save %s as a shop"
 msgstr ""
 
 #. translators: %s: Website, e.g. shop.example.com.
-#: includes/class-alg-wc-aep-saved-shops.php:960
+#: includes/class-alg-wc-aep-saved-shops.php:973
 msgid "Save as a shop"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:981
+#: includes/class-alg-wc-aep-saved-shops.php:994
 #: includes/class-alg-wc-aep-shops-editor.php:617
 #: includes/class-alg-wc-aep-shops-editor.php:718
 #: includes/class-alg-wc-aep-shops-editor.php:722
 #: includes/class-alg-wc-aep-shops-editor.php:727
 #: includes/class-alg-wc-aep-shops-editor.php:738
-#: includes/pro/class-alg-wc-aep-pro-country.php:470
+#: includes/pro/class-alg-wc-aep-pro-country.php:473
 #: includes/pro/class-alg-wc-aep-pro-variations.php:644
 #: includes/pro/class-alg-wc-aep-pro-variations.php:648
 #: includes/pro/class-alg-wc-aep-pro-variations.php:652
@@ -1352,39 +1352,39 @@ msgstr ""
 msgid "optional"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:991
+#: includes/class-alg-wc-aep-saved-shops.php:1004
 msgid "Add a saved shop"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1003
+#: includes/class-alg-wc-aep-saved-shops.php:1016
 #: includes/class-alg-wc-aep-shops-editor.php:617
 #: includes/class-alg-wc-aep-shops-editor.php:707
 #: includes/pro/class-alg-wc-aep-pro-variations.php:635
 msgid "Shop name"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1007
+#: includes/class-alg-wc-aep-saved-shops.php:1020
 #: includes/pro/class-alg-wc-aep-pro-clicks-report.php:697
 msgid "Shop website"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1009
+#: includes/class-alg-wc-aep-saved-shops.php:1022
 msgid "Links to this website get this shop's name and your tag in the Where to buy tab. A product link works too."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1012
+#: includes/class-alg-wc-aep-saved-shops.php:1025
 msgid "Tag name"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1016
+#: includes/class-alg-wc-aep-saved-shops.php:1029
 msgid "Your tag"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1019
+#: includes/class-alg-wc-aep-saved-shops.php:1032
 msgid "The tracking tag the partner gave you, as it shows in your links: for \"?tag=yourstore-21\" the tag name is \"tag\" and your tag is \"yourstore-21\"."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1021
+#: includes/class-alg-wc-aep-saved-shops.php:1034
 #: includes/class-alg-wc-aep-shops-editor.php:727
 #: includes/pro/class-alg-wc-aep-pro-variations.php:652
 #: includes/settings/class-alg-wc-aep-settings-currency.php:33
@@ -1392,48 +1392,48 @@ msgstr ""
 msgid "Currency"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1023
+#: includes/class-alg-wc-aep-saved-shops.php:1036
 msgid "Product currency"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1028
+#: includes/class-alg-wc-aep-saved-shops.php:1041
 msgid "The currency of prices at this shop. It is a label only: prices are not converted."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1031
+#: includes/class-alg-wc-aep-saved-shops.php:1044
 #: includes/class-alg-wc-aep-shops-editor.php:718
 #: includes/pro/class-alg-wc-aep-pro-variations.php:644
 msgid "Button text"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1036
+#: includes/class-alg-wc-aep-saved-shops.php:1049
 msgid "Changing your tag does not change any product link by itself. After you save, this screen counts the products that still use the old tag and offers to update them."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1045
+#: includes/class-alg-wc-aep-saved-shops.php:1058
 msgid "Save shop"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1045
+#: includes/class-alg-wc-aep-saved-shops.php:1058
 msgid "Add shop"
 msgstr ""
 
 #. translators: %s: Shop name.
-#: includes/class-alg-wc-aep-saved-shops.php:1074
+#: includes/class-alg-wc-aep-saved-shops.php:1087
 #, php-format
 msgid "Update links to %s"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1082
+#: includes/class-alg-wc-aep-saved-shops.php:1095
 msgid "No product uses this tag any more."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1083
+#: includes/class-alg-wc-aep-saved-shops.php:1096
 msgid "Back to saved shops"
 msgstr ""
 
 #. translators: 1: Number of products. 2: Old tag, e.g. tag=trailhead-20. 3: New tag, e.g. tag=trailhead-21. 4: Website, e.g. shop.example.com.
-#: includes/class-alg-wc-aep-saved-shops.php:1095
+#: includes/class-alg-wc-aep-saved-shops.php:1108
 #, php-format
 msgid "%1$d product links to %4$s with %2$s. Its links get %3$s; everything else in them stays as it is."
 msgid_plural "%1$d products link to %4$s with %2$s. Their links get %3$s; everything else in them stays as it is."
@@ -1441,7 +1441,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of products.
-#: includes/class-alg-wc-aep-saved-shops.php:1114
+#: includes/class-alg-wc-aep-saved-shops.php:1127
 #, php-format
 msgid "and %d more product"
 msgid_plural "and %d more products"
@@ -1449,7 +1449,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of products.
-#: includes/class-alg-wc-aep-saved-shops.php:1136
+#: includes/class-alg-wc-aep-saved-shops.php:1149
 #, php-format
 msgid "Update %d product"
 msgid_plural "Update %d products"
@@ -1457,60 +1457,60 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Shop name.
-#: includes/class-alg-wc-aep-saved-shops.php:1163
+#: includes/class-alg-wc-aep-saved-shops.php:1176
 #, php-format
 msgid "Delete %s?"
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1167
+#: includes/class-alg-wc-aep-saved-shops.php:1180
 msgid "Products keep their links; only the saved name and tag are removed."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1175
+#: includes/class-alg-wc-aep-saved-shops.php:1188
 msgid "Delete shop"
 msgstr ""
 
 #. translators: 1: Shop name. 2: Tag, e.g. tag=trailhead-21.
-#: includes/class-alg-wc-aep-saved-shops.php:1326
+#: includes/class-alg-wc-aep-saved-shops.php:1339
 #, php-format
 msgid "Saved shop %1$s: its name and your tag %2$s were added."
 msgstr ""
 
 #. translators: %s: Shop name.
-#: includes/class-alg-wc-aep-saved-shops.php:1328
+#: includes/class-alg-wc-aep-saved-shops.php:1341
 #, php-format
 msgid "Saved shop %s: its name was added."
 msgstr ""
 
 #. translators: 1: Tag in the link, e.g. tag=old-20. 2: Saved tag, e.g. tag=trailhead-21.
-#: includes/class-alg-wc-aep-saved-shops.php:1330
+#: includes/class-alg-wc-aep-saved-shops.php:1343
 #, php-format
 msgid "This link has %1$s. Your saved tag for this shop is %2$s."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1331
+#: includes/class-alg-wc-aep-saved-shops.php:1344
 msgid "Use your saved tag"
 msgstr ""
 
 #. translators: %s: Tag, e.g. tag=trailhead-21.
-#: includes/class-alg-wc-aep-saved-shops.php:1333
+#: includes/class-alg-wc-aep-saved-shops.php:1346
 #, php-format
 msgid "Your saved tag %s is in the link now."
 msgstr ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1362
+#: includes/class-alg-wc-aep-saved-shops.php:1375
 msgid "Link to the same shops often? Save them once with your tracking tag, and their name and tag are added when you paste a link."
 msgstr ""
 
 #. translators: %d: Number of saved shops.
-#: includes/class-alg-wc-aep-saved-shops.php:1367
+#: includes/class-alg-wc-aep-saved-shops.php:1380
 #, php-format
 msgid "%d saved shop: paste a link to it and its name and your tag are added."
 msgid_plural "%d saved shops: paste a link to one of them and its name and your tag are added."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-alg-wc-aep-saved-shops.php:1373
+#: includes/class-alg-wc-aep-saved-shops.php:1386
 #: includes/settings/class-alg-wc-aep-settings.php:1157
 msgid "Manage saved shops"
 msgstr ""
@@ -2031,54 +2031,54 @@ msgid_plural "%s clicks in 30 days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:406
+#: includes/pro/class-alg-wc-aep-pro-country.php:409
 #: includes/settings/class-alg-wc-aep-settings.php:781
 msgid "Shops by country"
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:407
+#: includes/pro/class-alg-wc-aep-pro-country.php:410
 msgid "For products sold in several countries, for example at Amazon US, UK and DE."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:412
+#: includes/pro/class-alg-wc-aep-pro-country.php:415
 #: includes/settings/class-alg-wc-aep-settings.php:782
 msgid "Show the visitor's country shop first"
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:413
+#: includes/pro/class-alg-wc-aep-pro-country.php:416
 msgid "Each shop in the Where to buy tab gets a Countries field. Shoppers in those countries see that shop first, and the main buy button goes to it. The country comes from the shopper's account, else from WooCommerce's geolocation (when it is set up in WooCommerce, or your host gives the country), else from the browser language. Works with page caching: pages stay the same and the order changes in the shopper's browser. No cookie, and the IP address is not stored."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:419
+#: includes/pro/class-alg-wc-aep-pro-country.php:422
 msgid "Hide shops meant for other countries"
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:420
+#: includes/pro/class-alg-wc-aep-pro-country.php:423
 msgid "Shops whose countries do not include the shopper's country are hidden. A product always keeps at least one shop."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:470
+#: includes/pro/class-alg-wc-aep-pro-country.php:473
 msgid "Countries"
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:473
+#: includes/pro/class-alg-wc-aep-pro-country.php:476
 msgid "All countries"
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:499
+#: includes/pro/class-alg-wc-aep-pro-country.php:502
 msgid "Shoppers in these countries see the main shop first. Leave it empty for every country."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:522
+#: includes/pro/class-alg-wc-aep-pro-country.php:525
 #: includes/pro/class-alg-wc-aep-pro-variations.php:672
 msgid "Shoppers in these countries see this shop first. Leave it empty for every country."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:741
+#: includes/pro/class-alg-wc-aep-pro-country.php:785
 msgid "This plugin can show each visitor the shops for their country first (\"Show the visitor's country shop first\", off unless the store owner turns it on). For a signed-in customer it uses the country of their billing or shipping address. Otherwise the visitor's browser asks this website for the country: WooCommerce looks it up from the IP address (with the MaxMind database when the store set it up, or the country the hosting or CDN provides). The IP address is used only to look up the country and is not kept. When no country is found, the region of the browser language is used."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-country.php:742
+#: includes/pro/class-alg-wc-aep-pro-country.php:786
 msgid "The country is kept in the browser's session storage until the tab is closed. No cookie is set, nothing is stored on this website for it, and nothing is sent to another service."
 msgstr ""
 
@@ -2095,47 +2095,47 @@ msgstr ""
 msgid "The product's links changed since this check. Reload the page."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:565
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:572
 msgid "This link is no longer on the list. Reload the page."
 msgstr ""
 
 #. translators: %s: Shop name.
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:600
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:607
 #, php-format
 msgid "New page found on %s. Open it to make sure, then use it."
 msgstr ""
 
 #. translators: %s: Shop name.
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:604
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:611
 #, php-format
 msgid "%s no longer seems to sell this product. Edit the product to remove this shop or link another one, or ignore this link."
 msgstr ""
 
 #. translators: %s: Shop name.
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:608
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:615
 #, php-format
 msgid "The AI could not find the new page on %s."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:610
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:617
 msgid "The link it gave was left out: not a product page on https on the same shop."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:648
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:655
 msgid "Link replaced and checked: the new page works."
 msgstr ""
 
 #. translators: %s: What happened, e.g. "Page not found (404)".
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:654
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:661
 #, php-format
 msgid "Link replaced, but the new page did not work either: %s. Edit the product to fix it."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:657
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:664
 msgid "Link replaced. The shop did not answer the check, so it is checked again later."
 msgstr ""
 
-#: includes/pro/class-alg-wc-aep-pro-links-ai.php:660
+#: includes/pro/class-alg-wc-aep-pro-links-ai.php:667
 msgid "Link replaced. The shop does not allow automatic checks: open the link to make sure it works."
 msgstr ""
 
@@ -2713,7 +2713,7 @@ msgid "Adds a \"Partner currency\" field to each affiliate product (General tab)
 msgstr ""
 
 #: includes/settings/class-alg-wc-aep-settings-currency.php:84
-#: includes/settings/class-alg-wc-aep-settings-links.php:124
+#: includes/settings/class-alg-wc-aep-settings-links.php:128
 msgid "Turned off after moving from Pro. Tick and save to use your saved product values again."
 msgstr ""
 
@@ -2775,57 +2775,61 @@ msgstr ""
 msgid "Links are turned off."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:64
+#: includes/settings/class-alg-wc-aep-settings-links.php:66
+msgid "Partner links open in the same tab. They are still marked as paid. Turn Links on to use the settings below."
+msgstr ""
+
+#: includes/settings/class-alg-wc-aep-settings-links.php:67
 msgid "Partner links open in the same tab and are not marked as paid. Turn them on to use the settings below."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:76
+#: includes/settings/class-alg-wc-aep-settings-links.php:80
 msgid "Open partner shops in a new tab"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:81
+#: includes/settings/class-alg-wc-aep-settings-links.php:85
 msgid "On product pages"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:82
+#: includes/settings/class-alg-wc-aep-settings-links.php:86
 msgid "The buy button and every shop on the product page. Screen readers hear \"opens in a new tab\"."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:88
+#: includes/settings/class-alg-wc-aep-settings-links.php:92
 msgid "In shop and category lists"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:89
+#: includes/settings/class-alg-wc-aep-settings-links.php:93
 msgid "The buttons on product cards in your shop, categories and product blocks."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:105
+#: includes/settings/class-alg-wc-aep-settings-links.php:109
 msgid "Mark links as paid"
 msgstr ""
 
 #. translators: %s: rel="sponsored noopener"
-#: includes/settings/class-alg-wc-aep-settings-links.php:108
+#: includes/settings/class-alg-wc-aep-settings-links.php:112
 #, php-format
 msgid "Adds %s to every partner link, the way Google asks sites to mark affiliate links."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:121
+#: includes/settings/class-alg-wc-aep-settings-links.php:125
 msgid "Each product"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:126
+#: includes/settings/class-alg-wc-aep-settings-links.php:130
 msgid "Let each product choose for its product page"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:127
+#: includes/settings/class-alg-wc-aep-settings-links.php:131
 msgid "Adds an \"Open in a new tab on the product page\" field to each affiliate product (General tab), so one product can differ from the setting above."
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:133
+#: includes/settings/class-alg-wc-aep-settings-links.php:137
 msgid "Let each product choose for shop lists"
 msgstr ""
 
-#: includes/settings/class-alg-wc-aep-settings-links.php:134
+#: includes/settings/class-alg-wc-aep-settings-links.php:138
 msgid "Adds an \"Open in a new tab in shop lists\" field to each affiliate product (General tab), so one product can differ from the setting above."
 msgstr ""
 
